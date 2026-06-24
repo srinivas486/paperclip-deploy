@@ -58,3 +58,4 @@ OpenClaw agents send heartbeats to Paperclip. Paperclip acts as the "company" â€
 - Agents page: see all registered agents and their status
 - Activity log: track all work done by agents
 - Budget: set token/cost budgets per agent
+
