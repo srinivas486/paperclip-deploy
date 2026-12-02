@@ -5,29 +5,41 @@ Paperclip (https://paperclip.ing/) is deployed on this machine and integrated wi
 
 ## Quick Start
 
-### Start Paperclip
-```bash
-npx paperclipai run
-```
-Paperclip UI: http://localhost:3100
+Paperclip runs as a systemd service (`paperclip.service`) and starts automatically on boot. PostgreSQL is also enabled.
 
-### Stop Paperclip
 ```bash
-# Find PID:
-ps aux | grep paperclipai
-# Kill:
-kill <PID>
+# Status / logs
+systemctl status paperclip
+journalctl -u paperclip -f
+
+# Manual start / stop / restart
+sudo systemctl start paperclip
+sudo systemctl stop paperclip
+sudo systemctl restart paperclip
+
+# Disable auto-start (rare â€” usually you want it on)
+sudo systemctl disable paperclip
 ```
+
+Paperclip UI: http://192.168.41.9:3100 (LAN) or http://localhost:3100 (on this host)
 
 ### Update Paperclip
 ```bash
-npx paperclipai update
+# Stop the service
+sudo systemctl stop paperclip
+
+# Update global package
+npm install -g paperclipai@latest
+
+# Restart
+sudo systemctl start paperclip
 ```
 
 ### Configuration
 - Config: `~/.paperclip/instances/default/config.json`
 - Database: PostgreSQL at localhost:5432 (database: paperclip)
-- Logs: `~/.paperclip/instances/default/logs/`
+- Logs: `~/.paperclip/instances/default/logs/` (also `journalctl -u paperclip`)
+- Service unit: `/etc/systemd/system/paperclip.service`
 
 ## Architecture
 
@@ -58,3 +70,4 @@ OpenClaw agents send heartbeats to Paperclip. Paperclip acts as the "company" â€
 - Agents page: see all registered agents and their status
 - Activity log: track all work done by agents
 - Budget: set token/cost budgets per agent
+
